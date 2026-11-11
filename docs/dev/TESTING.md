@@ -33,3 +33,14 @@ python tests/sp/sp_stability.py    # attaches to a running game with the link, w
 ```
 
 The game stops answering the link when its window loses focus; both scripts keep it in front.
+
+## After a game or Together update
+
+Check that every game and Together member the plugin patches or reads still exists, from metadata only (no game launch):
+
+```bash
+cd tools/target_check
+dotnet run -c Release -- "<game>/CasualtiesUnknown_Data/Managed/Assembly-CSharp.dll" "<game>/BepInEx/plugins/Together/CasualtiesMP.dll"
+```
+
+It prints one line per method and field and exits 1 if any is missing. Then rebuild the plugin and run the offline tests.
